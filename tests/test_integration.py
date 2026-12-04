@@ -1,5 +1,8 @@
 import io
 import socket
+import sys
+from pathlib import Path
+from types import ModuleType
 
 import pandas as pd
 import pytest
@@ -10,6 +13,17 @@ from streamlit.testing.v1 import AppTest
 from atlas.data import asset_returns, database, demo_prices, observations, universe, usd_prices
 from atlas.portfolio import rebalance_dates, run_portfolio
 from atlas.reporting import write_report
+
+
+def test_deployment_entrypoint_does_not_use_global_dashboard_package(tmp_path, monkeypatch):
+    entrypoint = Path("streamlit_app.py").resolve()
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setitem(sys.modules, "dashboard", ModuleType("dashboard"))
+    app = AppTest.from_file(str(entrypoint), default_timeout=90).run()
+    assert not app.exception
+    assert not app.error
+    assert app.title[0].value == "Executive Overview"
+    assert "SYNTHETIC DEMO" in app.info[0].value
 
 
 @pytest.fixture

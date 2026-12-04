@@ -1,0 +1,21 @@
+# Phase 2 model changes
+
+## Market clock and sources
+
+Market-mode portfolio analysis uses NYSE sessions from the pinned exchange calendar and samples USD marks before forming returns. It compounds market changes since the last sampled session. This makes the market observation clock consistent with the 252-session annualisation convention. Synthetic mode retains its deterministic weekday sample. The data quality view uses observed local dates to check US-listed prices against NYSE sessions and Toyota against Tokyo. NSE is checked only when the calendar library provides NSE coverage. FX and crypto use the valuation clock with their own source dates. Holidays and missing data outside supported exchange calendars are not distinguishable from a weekday grid flag.
+
+Yahoo stores adjusted close for returns and a sidecar with the vendor close, volume, dividends and split ratio. Yahoo's close may already reflect splits. For non-split dividend events the audit compares adjusted gross return with close divided by prior close less the current distribution. Corporate actions and vendor restatements can revise past observations. Stooq prices are reference-only because adjustment and entitlement equivalence are not established. FRED quotes are local currency per USD and use their own benchmark fix, which can differ in timing from Yahoo. ATLAS uses a whole-series FRED fallback only if the primary FX series is unavailable. [FRED INR series](https://fred.stlouisfed.org/series/DEXINUS) · [FRED JPY series](https://fred.stlouisfed.org/series/DEXJPUS)
+
+## Risk diagnostics
+
+Rolling historical VaR takes the inverse empirical CDF over prior observations. Rolling ES uses fractional empirical tail mass. The exception report includes Kupiec unconditional coverage, Christoffersen first-order independence, transition counts and mean observed breach severity beside mean forecast ES on those days. Independence uses a one-degree-of-freedom Markov versus pooled likelihood ratio. ATLAS suppresses its asymptotic p-value when an expected transition count is below five. Breach-day ES summaries are descriptive diagnostics.
+
+The effective number of holdings is the reciprocal of weight HHI. Diversification ratio divides the weighted average individual volatility by portfolio volatility. Downside correlation conditions on negative benchmark returns. The correlation stress interpolates from the fitted correlation matrix to perfect positive dependence and preserves individual variances. Component volatility reconciles to total portfolio volatility by Euler decomposition.
+
+Estimated trading days divide position dollars by the selected fraction of trailing mean daily traded value. The proxy requires at least five positive prints from up to 20 most recent quotes at the research date. It converts non-USD trading values using matched FX dates. It excludes spreads, participation constraints beyond the input, impact, hidden depth and venue coverage.
+
+## Walk-forward and simulation
+
+Four walk-forward strategies use training data through t−2 to set weights for interval t. The opening cost is deducted from invested cash, holdings drift within each test window, and subsequent fees use both trade legs. The gross comparators share the strategy test dates. The 60/40 comparator rebalances monthly when SPY and AGG are included. Portfolio membership is based on the current universe, so strategy results retain survival and selection bias. Sample availability can affect the chosen research window.
+
+The Gaussian and Student-t scenarios target shrunk log-return covariance. Student-t uses one common chi-square scale per path-day and scales by √((df−2)/χ²), preserving the fitted log covariance in theory. Exponentiating untruncated Student-t log returns does not give finite theoretical positive wealth moments. Interpret displayed quantiles and loss frequencies only. Historical bootstrap resamples aligned whole return rows, retaining within-day cross-asset dependence and breaking time ordering. All models use daily independent draws. The convergence table uses nested prefixes, a Wilson interval for loss probability and a binomial order-statistic interval for the fifth wealth percentile. These describe Monte Carlo sampling uncertainty conditional on the historical fit and model.

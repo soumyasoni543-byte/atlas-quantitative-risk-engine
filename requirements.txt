@@ -1,0 +1,11 @@
+numpy==2.2.6
+pandas==2.2.3
+scipy==1.15.3
+SQLAlchemy==2.0.41
+yfinance==0.2.65
+streamlit==1.46.1
+plotly==6.2.0
+statsmodels==0.14.4
+openpyxl==3.1.5
+pytest==8.4.1
+exchange-calendars==4.11.3

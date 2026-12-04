@@ -1,0 +1,59 @@
+symbol,name,asset_class,currency,duration
+SPY,US large cap,Equity,USD,0
+QQQ,Nasdaq 100,Equity,USD,0
+IWM,US small cap,Equity,USD,0
+VTV,US value,Equity,USD,0
+VUG,US growth,Equity,USD,0
+XLF,US financials,Equity,USD,0
+XLK,US technology,Equity,USD,0
+XLE,US energy,Equity,USD,0
+XLV,US health care,Equity,USD,0
+VGK,Europe,Equity,USD,0
+EWU,United Kingdom,Equity,USD,0
+EWG,Germany,Equity,USD,0
+EWQ,France,Equity,USD,0
+EWI,Italy,Equity,USD,0
+EWP,Spain,Equity,USD,0
+INDA,India,Equity,USD,0
+EPI,India earnings,Equity,USD,0
+RELIANCE.NS,Reliance Industries,Equity,INR,0
+INFY.NS,Infosys,Equity,INR,0
+EWJ,Japan,Equity,USD,0
+7203.T,Toyota,Equity,JPY,0
+EWY,South Korea,Equity,USD,0
+EWT,Taiwan,Equity,USD,0
+FXI,China large cap,Equity,USD,0
+EWH,Hong Kong,Equity,USD,0
+EWS,Singapore,Equity,USD,0
+EWA,Australia,Equity,USD,0
+EEM,Emerging markets,Equity,USD,0
+ACWI,Global equities,Equity,USD,0
+AGG,US aggregate bonds,Fixed Income,USD,6
+BND,US total bonds,Fixed Income,USD,6
+SHY,Short Treasuries,Fixed Income,USD,2
+IEF,Intermediate Treasuries,Fixed Income,USD,7
+TLT,Long Treasuries,Fixed Income,USD,16
+TIP,Inflation linked Treasuries,Fixed Income,USD,7
+LQD,Investment grade credit,Fixed Income,USD,8
+HYG,High yield credit,Fixed Income,USD,4
+EMB,Emerging market bonds,Fixed Income,USD,7
+BNDX,Global bonds USD hedged,Fixed Income,USD,7
+GLD,Gold,Commodity,USD,0
+SLV,Silver,Commodity,USD,0
+USO,Oil futures fund,Commodity,USD,0
+UNG,Natural gas futures fund,Commodity,USD,0
+DBC,Broad commodity futures fund,Commodity,USD,0
+DBA,Agriculture futures fund,Commodity,USD,0
+VNQ,US real estate,Real Estate,USD,0
+VNQI,Ex-US real estate,Real Estate,USD,0
+IYR,US real estate sector,Real Estate,USD,0
+RWX,International real estate,Real Estate,USD,0
+FXE,Euro trust,Currency,USD,0
+FXY,Yen trust,Currency,USD,0
+FXB,Sterling trust,Currency,USD,0
+UUP,US dollar bull fund,Currency,USD,0
+EURUSD=X,EUR in USD,Currency,USD,0
+GBPUSD=X,GBP in USD,Currency,USD,0
+BTC-USD,Bitcoin,Crypto,USD,0
+ETH-USD,Ether,Crypto,USD,0
+SOL-USD,Solana,Crypto,USD,0
